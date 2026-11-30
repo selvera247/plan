@@ -13,21 +13,21 @@
     return `${sign}$${Math.abs(k).toFixed(0)}k`;
   };
 
-  // Week endings (Fridays) — illustrative sample as of week of Nov 10, 2026.
+  // Week endings (Fridays) — illustrative sample as of Day 1, Mon Nov 30, 2026.
   const weeks = [
-    "Nov 14",
-    "Nov 21",
-    "Nov 28",
-    "Dec 5",
-    "Dec 12",
-    "Dec 19",
-    "Dec 26",
-    "Jan 2",
-    "Jan 9",
-    "Jan 16",
-    "Jan 23",
-    "Jan 30",
-    "Feb 6",
+    "Dec 4",
+    "Dec 11",
+    "Dec 18",
+    "Dec 25",
+    "Jan 1",
+    "Jan 8",
+    "Jan 15",
+    "Jan 22",
+    "Jan 29",
+    "Feb 5",
+    "Feb 12",
+    "Feb 19",
+    "Feb 26",
   ];
 
   const openingCash = 485000;

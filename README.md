@@ -2,7 +2,8 @@
 
 Operating knowledge for **Sr AI Deployment Manager, Finance** on a two-person finance team at an AI-native consulting firm.
 
-**Start here on Day 1:** [day-1.html](./day-1.html)
+**Day 1 is Monday, Nov 30, 2026 (America/Chicago).**  
+Tonight → prep on [day-1.html](./day-1.html)#tonight · Monday → run the Day 1 agenda.
 
 ## Themes
 

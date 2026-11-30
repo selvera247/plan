@@ -17,13 +17,14 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body class="page-day1">
-    <a class="skip" href="#today">Skip to today’s agenda</a>
+    <a class="skip" href="#tonight">Skip to tonight’s prep</a>
 
     <header class="top">
       <a class="top__brand" href="./index.html">Finance Ops</a>
       <nav class="top__nav" aria-label="Primary">
+        <a href="#tonight">Tonight</a>
         <a href="#mandate">Mandate</a>
-        <a href="#today">Today</a>
+        <a href="#today">Day 1</a>
         <a href="#knowledge">Knowledge</a>
         <a href="#ask">Ask for</a>
         <a href="./opportunity.html">Opportunity</a>
@@ -34,23 +35,83 @@
     <main>
       <section class="cash-hero" aria-labelledby="day1-title">
         <div class="cash-hero__inner">
-          <p class="eyebrow">Day 1 · Role onboarding</p>
+          <p class="eyebrow">Day 1 · Monday, Nov 30, 2026 · America/Chicago</p>
           <h1 id="day1-title">Sr AI Deployment Manager, Finance</h1>
           <p class="cash-hero__lede">
-            This repo is the operating knowledge. Today you don’t automate—you
-            get cash visibility, baseline order-to-cash, and learn how work,
-            invoices, and AI spend actually move.
+            Tomorrow is Day 1. This repo is the operating knowledge. You don’t
+            automate on day one—you get cash visibility, baseline order-to-cash,
+            and learn how work, invoices, and AI spend actually move.
           </p>
           <p class="cash-hero__meta">
             Protect cash · lean controls · automate later · two-person finance
             team
           </p>
           <div class="hero__cta day1-hero-cta">
-            <a class="btn btn--primary" href="#today">Open today’s agenda</a>
-            <a class="btn btn--ghost" href="./index.html#checklist-30"
-              >30-day checklist</a
-            >
+            <a class="btn btn--primary" href="#tonight">Prep tonight</a>
+            <a class="btn btn--ghost" href="#today">Monday agenda</a>
           </div>
+        </div>
+      </section>
+
+      <section id="tonight" class="section" aria-labelledby="tonight-title">
+        <div class="section__intro">
+          <p class="eyebrow">Sunday, Nov 29 · before you sleep</p>
+          <h2 id="tonight-title">Tonight’s prep</h2>
+          <p class="section__lede">
+            Thirty quiet minutes so Monday starts with a plan, not a scavenger
+            hunt. No systems access required yet.
+          </p>
+        </div>
+
+        <div class="checklist is-inview" id="tonight-checklist">
+          <div class="checklist__head">
+            <h3>Pack for Monday</h3>
+            <p>Saved on this device.</p>
+          </div>
+          <ul class="checklist__list" role="list">
+            <li>
+              <label
+                ><input type="checkbox" data-key="n1" /> Skim
+                <a href="./index.html">30 / 60 / 90</a> — know the three pillars</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" data-key="n2" /> Open the
+                <a href="./cash-forecast.html">13-week sample</a> so the shape is
+                familiar</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" data-key="n3" /> Open
+                <a href="./o2c-dso.html">O2C / DSO</a> — work-to-bill vs
+                bill-to-cash</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" data-key="n4" /> Update the
+                <a href="./opportunity.html">discovery opportunity</a> card if
+                you have a real logo / fee</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" data-key="n5" /> Write your ask-list:
+                bank, GL, billing, AR aging, WIP, last close pack</label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" data-key="n6" /> Set a calendar hold for
+                09:00–16:30 Mon for the Day 1 blocks</label
+              >
+            </li>
+          </ul>
+          <p class="checklist__progress" aria-live="polite">
+            <span data-done>0</span> of <span data-total>6</span> complete
+          </p>
         </div>
       </section>
 
@@ -95,8 +156,8 @@
       <section id="today" class="section phase--alt day1-today" aria-labelledby="today-title">
         <div class="day1-today__inner">
           <div class="section__intro">
-            <p class="eyebrow">First eight hours</p>
-            <h2 id="today-title">Today’s agenda</h2>
+            <p class="eyebrow">Monday, Nov 30 · first eight hours</p>
+            <h2 id="today-title">Day 1 agenda</h2>
             <p class="section__lede">
               Finish with three numbers you trust: opening cash, unbilled WIP,
               and overdue AR—and a named owner for revenue vs. cost.
@@ -120,7 +181,7 @@
               <div>
                 <h3>Cash snapshot</h3>
                 <p>
-                  Pull today’s bank balance. Start the
+                  Pull Monday’s bank balance. Start the
                   <a href="./cash-forecast.html">13-week rolling forecast</a>
                   skeleton: opening cash, known payroll dates, rent, large AP.
                   Don’t perfect it—frame it.
