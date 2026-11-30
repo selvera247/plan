@@ -1,6 +1,11 @@
 import type {
   AgentRunResponse,
   ApiError,
+  Artifact,
+  ArtifactType,
+  AuditEvent,
+  Engagement,
+  PatternKit,
   WorkflowResponse,
 } from "./types";
 
@@ -101,4 +106,188 @@ export async function checkHealth(
     if ((err as Error).name === "AbortError") throw err;
     return { ok: false, status: "unreachable" };
   }
+}
+
+// ── Delivery OS ─────────────────────────────────────────────────
+
+export async function listEngagements(
+  signal?: AbortSignal,
+): Promise<Engagement[]> {
+  const res = await fetch("/v1/delivery/engagements", {
+    headers: headers(false),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  return data.engagements as Engagement[];
+}
+
+export async function getEngagement(
+  id: string,
+  signal?: AbortSignal,
+): Promise<Engagement> {
+  const res = await fetch(`/v1/delivery/engagements/${id}`, {
+    headers: headers(false),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function createEngagement(
+  body: {
+    title: string;
+    client_name: string;
+    dm_name: string;
+    fde_lead_name: string;
+    summary?: string;
+    context?: Record<string, unknown>;
+  },
+  signal?: AbortSignal,
+): Promise<Engagement> {
+  const res = await fetch("/v1/delivery/engagements", {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function advanceEngagement(
+  id: string,
+  actor: { actor_role: string; actor_name: string },
+  signal?: AbortSignal,
+): Promise<Engagement> {
+  const res = await fetch(`/v1/delivery/engagements/${id}/advance`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify(actor),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function draftArtifact(
+  engagementId: string,
+  artifactType: ArtifactType,
+  body: { extra_notes?: string; force_redraft?: boolean } = {},
+  signal?: AbortSignal,
+): Promise<Artifact> {
+  const res = await fetch(
+    `/v1/delivery/engagements/${engagementId}/artifacts/${artifactType}/draft`,
+    {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify(body),
+      signal,
+    },
+  );
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function editArtifact(
+  artifactId: string,
+  body: {
+    body: Record<string, unknown>;
+    actor_role: string;
+    actor_name: string;
+    change_summary?: string;
+  },
+  signal?: AbortSignal,
+): Promise<Artifact> {
+  const res = await fetch(`/v1/delivery/artifacts/${artifactId}`, {
+    method: "PATCH",
+    headers: headers(),
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function submitArtifact(
+  artifactId: string,
+  actor: { actor_role: string; actor_name: string },
+  signal?: AbortSignal,
+): Promise<Artifact> {
+  const res = await fetch(`/v1/delivery/artifacts/${artifactId}/submit`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify(actor),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function decideArtifact(
+  artifactId: string,
+  body: {
+    role: string;
+    actor_name: string;
+    decision: "approve" | "reject";
+    comment?: string;
+  },
+  signal?: AbortSignal,
+): Promise<Artifact> {
+  const res = await fetch(`/v1/delivery/artifacts/${artifactId}/decide`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify(body),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function listAudit(
+  engagementId: string,
+  signal?: AbortSignal,
+): Promise<AuditEvent[]> {
+  const res = await fetch(`/v1/delivery/engagements/${engagementId}/audit`, {
+    headers: headers(false),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  return data.events as AuditEvent[];
+}
+
+export async function extractPattern(
+  engagementId: string,
+  body: { name?: string; tags?: string[]; actor_name?: string } = {},
+  signal?: AbortSignal,
+): Promise<PatternKit> {
+  const res = await fetch(
+    `/v1/delivery/engagements/${engagementId}/extract-pattern`,
+    {
+      method: "POST",
+      headers: headers(),
+      body: JSON.stringify({
+        actor_role: "fde_lead",
+        actor_name: body.actor_name || "FDE Lead",
+        name: body.name,
+        tags: body.tags,
+      }),
+      signal,
+    },
+  );
+  if (!res.ok) throw await parseError(res);
+  return res.json();
+}
+
+export async function listPatterns(
+  signal?: AbortSignal,
+): Promise<PatternKit[]> {
+  const res = await fetch("/v1/delivery/patterns", {
+    headers: headers(false),
+    signal,
+  });
+  if (!res.ok) throw await parseError(res);
+  const data = await res.json();
+  return data.patterns as PatternKit[];
 }

@@ -2,7 +2,7 @@
 
 A **governed** finance assistant: an OpenAI model answers finance questions by calling **deterministic Python workflows**, never by inventing numbers. Every answer carries **lineage** (workflow name, version, inputs) and can be audited via durable workflow runs.
 
-Design docs: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/CLEAN_ARCHITECTURE.md`](docs/CLEAN_ARCHITECTURE.md) · [`docs/MULTI_AGENT.md`](docs/MULTI_AGENT.md).
+Design docs: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/CLEAN_ARCHITECTURE.md`](docs/CLEAN_ARCHITECTURE.md) · [`docs/MULTI_AGENT.md`](docs/MULTI_AGENT.md) · [`docs/DELIVERY_OS.md`](docs/DELIVERY_OS.md).
 
 ## Architecture (clean layers)
 
@@ -40,7 +40,7 @@ Requires `OPENAI_API_KEY` for chat. Workflow HTTP endpoints run without it. Opti
 
 ## Web console
 
-Accessible React UI (`web/`) for the agent pipeline and direct workflow runs:
+Accessible React UI (`web/`) for the **DM–FDE Delivery OS**, agent pipeline, and direct workflow runs:
 
 ```bash
 cd web && npm install && npm run dev
@@ -48,6 +48,23 @@ cd web && npm install && npm run dev
 ```
 
 Component architecture, props design, and usage examples: [`web/README.md`](web/README.md).
+
+### Delivery OS (DM + FDE loop)
+
+Control-aware engagement artifacts with agent drafts, human edit/approve gates, audit trail, and pattern kits. See [`docs/DELIVERY_OS.md`](docs/DELIVERY_OS.md).
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/v1/delivery/engagements \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "title":"Cash Reconcile",
+    "client_name":"Acme OCFO",
+    "dm_name":"Alex DM",
+    "fde_lead_name":"Jordan FDE",
+    "summary":"Governed bank–ledger reconcile",
+    "context":{"tags":["reconcile","ocfo"],"systems":["bank","ledger"]}
+  }'
+```
 
 ## Production API
 
@@ -186,7 +203,7 @@ Results are written to `logs/eval_results.json`.
 ## Tests
 
 ```bash
-python3 -m unittest tests.test_edge_cases tests.test_api_and_cache -v
+python3 -m unittest tests.test_edge_cases tests.test_api_and_cache tests.test_delivery_os -v
 python3 evals/run_evals.py --logic-only
 ```
 

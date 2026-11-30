@@ -36,6 +36,7 @@ from interfaces.api.deps import (
     get_workflow_service,
     require_api_key,
 )
+from interfaces.api.delivery_routes import router as delivery_router
 from interfaces.api.schemas import (
     AgentRunRequest,
     AgentRunResponse,
@@ -49,16 +50,18 @@ from interfaces.api.schemas import (
     WorkflowResponse,
 )
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 
 app = FastAPI(
     title="Governed Finance Assistant API",
     version=APP_VERSION,
     description=(
         "Production-shaped API: deterministic workflows with lineage, "
-        "result caching, and durable audit storage."
+        "result caching, durable audit storage, and the DM–FDE Delivery OS."
     ),
 )
+
+app.include_router(delivery_router)
 
 app.add_middleware(
     CORSMiddleware,
