@@ -1,5 +1,6 @@
 import { AskConsole } from "./components/finance/AskConsole";
 import { WorkflowPanel } from "./components/finance/WorkflowPanel";
+import { DeliveryConsole } from "./components/finance/DeliveryConsole";
 import { ApiStatus } from "./components/finance/ApiStatus";
 import { Tabs } from "./components/ui";
 
@@ -28,9 +29,9 @@ export default function App() {
           </div>
           <h1 className="gf-brand">Ledger Night</h1>
           <p className="gf-lede">
-            Ask in natural language or run deterministic reconcile and variance
-            workflows. Every answer carries lineage — the LLM never invents
-            numbers.
+            DM–FDE delivery loop with control-aware agent drafts, plus governed
+            reconcile and variance workflows. Nothing ships without human
+            sign-off.
           </p>
         </header>
 
@@ -38,6 +39,11 @@ export default function App() {
           <Tabs
             label="Console views"
             items={[
+              {
+                id: "delivery",
+                label: "Delivery OS",
+                panel: <DeliveryConsole />,
+              },
               {
                 id: "agents",
                 label: "Agents",
@@ -60,8 +66,8 @@ export default function App() {
           }}
         >
           <p style={{ margin: 0 }}>
-            UI kit: accessible Button, fields, Alert, Skeleton, Tabs, Panel.
-            Proxy → <code className="gf-mono">/v1</code> on :8000.
+            Delivery OS · Agents · Workflows. Proxy →{" "}
+            <code className="gf-mono">/v1</code> on :8000.
           </p>
         </footer>
       </div>

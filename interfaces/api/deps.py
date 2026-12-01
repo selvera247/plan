@@ -9,11 +9,13 @@ from fastapi import Header, HTTPException, status
 
 from application.agents.orchestrator import AgentOrchestrator
 from application.chat_service import GovernedChatService
+from application.delivery.service import DeliveryService
 from application.workflow_service import WorkflowService
 
 _workflow_service: WorkflowService | None = None
 _chat_service: GovernedChatService | None = None
 _orchestrator: AgentOrchestrator | None = None
+_delivery_service: DeliveryService | None = None
 
 
 def get_workflow_service() -> WorkflowService:
@@ -35,6 +37,13 @@ def get_orchestrator() -> AgentOrchestrator:
     if _orchestrator is None:
         _orchestrator = AgentOrchestrator(get_workflow_service())
     return _orchestrator
+
+
+def get_delivery_service() -> DeliveryService:
+    global _delivery_service
+    if _delivery_service is None:
+        _delivery_service = DeliveryService()
+    return _delivery_service
 
 
 def require_api_key(

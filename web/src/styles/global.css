@@ -125,3 +125,134 @@ a {
   white-space: nowrap;
   border: 0;
 }
+
+/* Delivery OS */
+.dos-mt {
+  margin-top: var(--gf-space-4);
+}
+
+.dos-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 22rem;
+  overflow: auto;
+}
+
+.dos-list__btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--gf-radius-sm);
+  color: var(--gf-text);
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.dos-list__btn:hover {
+  background: rgba(62, 207, 154, 0.06);
+  border-color: var(--gf-line);
+}
+
+.dos-list__btn--active {
+  background: rgba(62, 207, 154, 0.1);
+  border-color: rgba(62, 207, 154, 0.35);
+}
+
+.dos-list__title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.dos-list__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gf-muted);
+  font-size: 0.8rem;
+}
+
+.dos-phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.dos-phase {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gf-muted);
+  border: 1px solid var(--gf-line);
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  opacity: 0.7;
+}
+
+.dos-phase--current {
+  color: var(--gf-ink);
+  background: var(--gf-accent);
+  border-color: var(--gf-accent);
+  opacity: 1;
+  font-weight: 600;
+  animation: gf-pulse 2.4s ease infinite;
+}
+
+.dos-kit {
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--gf-line);
+}
+
+.dos-kit strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.dos-kit p {
+  margin: 0 0 0.4rem;
+  color: var(--gf-muted);
+  font-size: 0.85rem;
+}
+
+.dos-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gf-muted);
+}
+
+.dos-approvals {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--gf-mist);
+  font-size: 0.85rem;
+}
+
+.dos-audit {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 16rem;
+  overflow: auto;
+  font-size: 0.85rem;
+  color: var(--gf-mist);
+}
+
+.dos-editor textarea,
+.dos-editor .gf-textarea {
+  font-family: var(--gf-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
